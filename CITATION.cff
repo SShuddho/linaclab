@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work in academic research, please cite it as follows."
+
+title: "LINACLab: Relativistic Charged-Particle Tracking and Linear Beam Optics from First Principles"
+type: software
+
+authors:
+  - family-names: Shuddho
+    given-names: Safius Sakib
+
+license: MIT
+
+keywords:
+  - beam dynamics
+  - accelerator physics
+  - particle tracking
+  - linear optics
+  - relativistic dynamics
+  - numerical methods
+
+repository-code: "https://github.com/sshuddho/linaclab"
+
+preferred-citation:
+  type: article
+  title: "LINACLab: Relativistic Charged-Particle Tracking and Linear Beam Optics from First Principles"
+  authors:
+    - family-names: Shuddho
+      given-names: Safius Sakib
+  year: 2026
+  notes: "Technical report and research code"
+
