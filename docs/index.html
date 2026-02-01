@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LINACLab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<style>
+	  :root {
+		--bg-main: #f4f7fb;
+		--bg-card: #ffffff;
+		--accent: #4f7cff;
+		--accent-soft: #e8eeff;
+		--text-main: #1a1a1a;
+		--text-muted: #555;
+		--border-soft: #e2e6f0;
+	  }
+
+	  * {
+		box-sizing: border-box;
+	  }
+
+	  body {
+		max-width: 85vw;
+		margin: 40px auto;
+		padding: 0 20px;
+		font-family: system-ui, -apple-system, BlinkMacSystemFont,
+			         "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+		line-height: 1.50;
+		color: var(--text-main);
+		background: linear-gradient(180deg, #f9fbff 0%, var(--bg-main) 100%);
+	  }
+
+	  h1, h2, h3 {
+		line-height: 1.3;
+	  }
+
+	  h1 {
+		font-size: 2.8rem;
+		margin-bottom: 0.2em;
+	  }
+
+	  h2 {
+		margin-top: 0;
+	  }
+
+	  p {
+		color: var(--text-muted);
+	  }
+
+	  /* ---------- HERO ---------- */
+
+	  .hero {
+		text-align: center;
+		margin-bottom: 60px;
+	  }
+
+	  .hero p {
+		max-width: 85vw;
+		margin: 0 auto;
+		font-size: 1.05rem;
+	  }
+	  
+	  .section-title {
+	  text-align: center;
+	  letter-spacing: 0.08em;
+	  margin-bottom: 40px;
+	  }
+
+	  /* ---------- ABSTRACT ---------- */
+
+	  .abstract {
+		max-width: 85vw;
+		margin: 40px auto 70px auto;
+		background: var(--bg-card);
+		padding: 35px 40px;
+		border-radius: 14px;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+		text-align: center;
+	  }
+
+	  .abstract h2 {
+		margin-bottom: 15px;
+	  }
+		.abstract p {
+		  font-size: 0.92rem;
+		  line-height: 1.6;
+		}
+	  /* ---------- NOTEBOOK CARDS ---------- */
+
+	  .columns {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: 30px;
+		margin-bottom: 60px;
+	  }
+
+	  .card {
+		position: relative;
+		background: var(--bg-card);
+		border-radius: 16px;
+		padding: 25px 25px 30px;
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+		transition: transform 0.25s ease, box-shadow 0.25s ease;
+		text-align: center;
+		display: flex;
+		flex-direction: column;
+	  }
+	
+
+	  .card::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: 0;
+		height: 6px;
+		width: 100%;
+		background: linear-gradient(90deg, var(--accent), #7aa2ff);
+		border-radius: 16px 16px 0 0;
+	  }
+
+	  .card:hover {
+		transform: translateY(-6px);
+		box-shadow: 0 14px 35px rgba(0, 0, 0, 0.1);
+	  }
+
+	  .card h3 {
+		margin-top: 10px;
+		margin-bottom: 10px;
+		color: #000;
+	  }
+
+	  .card ul {
+		padding-left: 18px;
+		margin-bottom: 20px;
+		text-align: left;
+  		display: inline-block;
+	  }
+
+	  .card li {
+		margin-bottom: 6px;
+	  }
+
+	  .card a {
+		display: inline-block;
+		margin-top: auto;
+		font-weight: 600;
+		align-self: center;
+		color: var(--accent);
+		padding: 8px 16px;
+		border-radius: 8px;
+  		background: var(--accent-soft);
+	  }
+
+		.card a:hover {
+		  background: var(--accent);
+		  color: white;
+		  text-decoration: none;
+		}
+	  /* ---------- FOOTER ---------- */
+
+	  footer {
+		border-top: 1px solid var(--border-soft);
+		padding-top: 30px;
+		margin-top: 60px;
+		font-size: 0.95em;
+	  }
+
+	  code {
+		background: var(--accent-soft);
+		padding: 3px 6px;
+		border-radius: 6px;
+		font-family: monospace;
+		font-size: 0.95em;
+	  }
+
+	  details {
+		margin-top: 15px;
+	  }
+
+	  summary {
+		cursor: pointer;
+		font-weight: 600;
+	  }
+
+	  a {
+		text-decoration: none;
+	  }
+
+	  a:hover {
+		text-decoration: underline;
+	  }
+	  /* ---------- PDF EMBED ---------- */
+
+		.pdf-section {
+		  max-width: 85vw;
+		  margin: 80px auto 70px auto;
+		  text-align: center;
+		}
+
+		.pdf-section p {
+		  max-width: 700px;
+		  margin: 0 auto 25px auto;
+		  color: var(--text-muted);
+		}
+
+		.pdf-container {
+		  background: var(--bg-card);
+		  border-radius: 16px;
+		  padding: 18px;
+		  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+		}
+
+		.pdf-container iframe {
+		  width: 100%;
+		  height: 650px;
+		  border: none;
+		  border-radius: 10px;
+		}
+	</style>
+
+</head>
+
+<body>
+
+	<div class="hero">
+	  <h1>LINACLab</h1>
+	  <p>
+	  	<strong>Relativistic Charged-Particle Tracking and Linear Beam Optics from First Principles</strong>
+	  </p>
+	</div>
+
+  <section class="abstract">
+    <h2>Abstract</h2>
+    <p>
+      LINACLab is a compact and transparent framework for relativistic charged-particle tracking and linear beam optics, designed to emphasize physical clarity and numerical interpretability. Starting from first-principles Lorentz dynamics in (<b>r</b>, <b>p</b>) phase space, the framework implements explicit time integrators with a clear policy: the relativistic Boris pusher is used by default for magnetic tracking, while fourth-order Runge–Kutta serves as a high-accuracy reference for short or electric-field-dominated studies. Beam-level functionality is provided through transverse second moments, RMS emittance, and Twiss-parameter reconstruction, establishing a direct connection between single-particle tracking and linear optics. Linear transport maps for drifts and quadrupoles are derived directly from the relativistic Hamiltonian under paraxial and fixed-energy approximations, clarifying the assumptions underlying standard matrix optics. Qualitative validation is demonstrated using analytically understood test problems, including helical motion in uniform magnetic fields, kinetic-energy behavior in magnetic tracking, convergence in uniform electric acceleration, and consistency between covariance-based optics and ensemble tracking in simple FODO lattices. A minimal thin-gap RF model illustrates longitudinal energy updates without invoking a full cavity-field description. The framework is intentionally limited: collective effects, self-consistent fields, radiation processes, and full six-dimensional dynamics are excluded by design. Within these bounds, LINACLab serves as a self-contained research and educational tool, suitable for methodological studies, validation of numerical techniques, and as a foundation for future extensions.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="section-title">NOTEBOOKS</h2>
+
+    <div class="columns">
+
+      <div class="card">
+        <h3>1. Tracking and Numerical Validation</h3>
+        <p>
+          Introduces relativistic charged-particle tracking in external electromagnetic
+          fields and validates numerical integrators against analytically understood cases.
+        </p>
+        <ul>
+          <li>Helical motion in uniform magnetic fields</li>
+          <li>Energy conservation with the relativistic Boris pusher</li>
+          <li>Comparison with RK4 integration</li>
+          <li>Convergence studies in uniform electric acceleration</li>
+        </ul>
+        <p>
+          <a href="01_tracking_and_validation.html">View notebook</a>
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>2. Beam and Lattice Studies</h3>
+        <p>
+          Demonstrates the connection between particle tracking and linear beam optics
+          through moment-based diagnostics and lattice case studies.
+        </p>
+        <ul>
+          <li>Matched periodic FODO envelopes</li>
+          <li>Envelope beating from mismatched Twiss parameters</li>
+          <li>Matrix optics vs particle tracking consistency</li>
+          <li>Minimal RF thin-gap energy model</li>
+        </ul>
+        <p>
+          <a href="02_beam_and_lattice.html">View notebook</a>
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>3. Hamiltonian and Linear Optics Foundations</h3>
+        <p>
+          Develops the theoretical foundations underlying the numerical models used
+          throughout the project.
+        </p>
+        <ul>
+          <li>Hamiltonian formulation of charged-particle motion</li>
+          <li>Canonical structure and approximations</li>
+          <li>Derivation of linear transport matrices</li>
+          <li>Interpretation of standard optics assumptions</li>
+        </ul>
+        <p>
+          <a href="03_hamiltonian.html">View notebook</a>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+	<section class="pdf-section">
+	  <h3>Technical Report</h3>
+	  <div class="pdf-container">
+		<iframe
+		  src="./report.pdf"
+		  title="LINACLab Report">
+		</iframe>
+	  </div>
+	<p style="margin-top: 15px;">
+	  <a href="./report.pdf" download>
+		Download PDF
+	  </a>
+	</p>
+	</section>
+
+  <footer>
+    <h2>Source Code</h2>
+
+    <p>
+      Core implementation:
+      <a href="../src/linaclab.py"><code>linaclab.py</code></a>
+    </p>
+
+    <details>
+      <summary>Overview of <code>linaclab.py</code> functionality</summary>
+      <ul>
+        <li><strong>Particle tracking:</strong> relativistic equations of motion,
+            Boris and RK4 integrators, explicit field callbacks.</li>
+        <li><strong>Beam diagnostics:</strong> RMS envelopes, emittance, covariance
+            and Twiss parameter reconstruction from particle ensembles.</li>
+        <li><strong>Linear optics:</strong> drift and quadrupole transfer matrices
+            derived from the relativistic Hamiltonian.</li>
+        <li><strong>Lattice tools:</strong> matrix propagation along composite lattices,
+            matched Twiss solutions, and envelope prediction.</li>
+        <li><strong>Utilities:</strong> beam generation, phase-space visualization,
+            and physically motivated helper functions.</li>
+      </ul>
+    </details>
+
+    <p style="margin-top: 20px;">
+      © Safius Sakib Shuddho — LINACLab
+    </p>
+  </footer>
+
+</body>
+</html>
+
